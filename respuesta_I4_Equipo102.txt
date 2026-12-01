@@ -9,3 +9,17 @@ B- El fondo en DESARROLLO es yellow, por el último cambio del paso 13
 C- El fondo en MASTER es blue . al mergear DESARROLLO (yellow) y TESTING (blue) hubo conflicto en estilos.css y se resolvio eligiendo ese color
 
 D- Quedo el favicon de BETA, porque piso al de ALFA en TESTING antes de pasar a DESARROLLO y a master
+
+E- Si, tuvieron problemas BETA (segundo en hacer push) y GAMMA (tercero en hacer push). Solo ALFA pudo subir sin error por ser el primero.
+
+F- Surgieron dos problemas:
+Al intentar hacer push, Git rechazo la subida con el error:
+"! [rejected] TESTING -> TESTING (fetch first) / error: failed to push some refs... Updates were rejected because the remote contains work that you do not have locally."
+Esto paso porque el repositorio ya tenia el commit nuevo de ALFA en TESTING que BETA y GAMMA no tenian descargado en sus locales.
+Al ejecutar "git pull" para descargar esos cambios, surgieron conflictos de fusion (merge conflicts) en index.html porque los tres modificaron exactamente la misma linea del archivo al mismo tiempo.
+
+G- Solucion 1: hacer "git pull origin TESTING", resolver manualmente el conflicto en index.html dejando los <p> de todos, hacer commit y push. Consecuencia: se conserva el trabajo y el historial completo de los tres. Solucion 2: hacer "git push -f". Consecuencia: se sobrescribe la rama remota y se pierden los commits anteriores de los compañeros.
+
+H- Cada uno pisaria por completo la rama remota con su copia local: BETA borraria el <p> subido por ALFA, y finalmente GAMMA borraria el de ALFA como el de BETA, quedando en el repositorio unicamente el parrafo de GAMMA (que fue el ultimo en hacer push -f).
+
+I- Primero se integran los tres <p> en TESTING: BETA ejecuta "git pull origin TESTING", resuelve el conflicto dejando los <p> de ALFA y BETA, hace commit y push, luego GAMMA hace "git pull origin TESTING", resuelve el conflicto dejando los tres <p>, hace commit y push. Con TESTING actualizado, se cambia a DESARROLLO ("git checkout DESARROLLO"), se actualiza ("git pull origin DESARROLLO"), se ejecuta "git merge TESTING" y se sube con "git push origin DESARROLLO".
