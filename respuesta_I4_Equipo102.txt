@@ -1,0 +1,11 @@
+Integrantes:
+- Lopez Lautaro (BETA y GAMMA)
+- Chavez Lautaro (ALFA)
+
+A- El fondo en TESTING es blue, por el ultimo cambio del paso 12
+
+B- El fondo en DESARROLLO es yellow, por el último cambio del paso 13
+
+C- El fondo en MASTER es blue . al mergear DESARROLLO (yellow) y TESTING (blue) hubo conflicto en estilos.css y se resolvio eligiendo ese color
+
+D- Quedo el favicon de BETA, porque piso al de ALFA en TESTING antes de pasar a DESARROLLO y a master
